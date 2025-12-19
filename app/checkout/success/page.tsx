@@ -1,7 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { formatPrice } from "@/lib/utils";
+import { useEffect, useState } from "react";
 
 export default function CheckoutSuccessPage() {
+  const [orderNumber, setOrderNumber] = useState<string>("");
+
+  useEffect(() => {
+    setOrderNumber(Math.random().toString(36).substr(2, 9).toUpperCase());
+  }, []);
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="mx-auto max-w-2xl text-center">
@@ -35,7 +43,7 @@ export default function CheckoutSuccessPage() {
             details.
           </p>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            Order Number: #{Math.random().toString(36).substr(2, 9).toUpperCase()}
+            Order Number: #{orderNumber || "..."}
           </p>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">

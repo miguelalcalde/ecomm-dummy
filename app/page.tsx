@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { fetchProducts, searchProducts, fetchProductsByCategory } from "@/lib/api/products";
 import { ProductGrid } from "@/components/ProductGrid";
-import { CategoryFilter } from "@/components/CategoryFilter";
+import { CategoryFilterWrapper } from "@/components/CategoryFilterWrapper";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadingSpinner } from "@/components/LoadingSpinner";
 
@@ -45,7 +45,7 @@ async function ProductsContent({ searchParams }: { searchParams: { q?: string; c
 
   return (
     <>
-      <CategoryFilter />
+      <CategoryFilterWrapper />
       <ProductGrid products={productsData.products} />
     </>
   );

@@ -1,30 +1,15 @@
 "use client"
 
-import { useState, useEffect } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { fetchCategories } from "@/lib/api/products"
-import { LoadingSpinner } from "./LoadingSpinner"
 
-export function CategoryFilter() {
+interface CategoryFilterProps {
+  categories: string[]
+}
+
+export function CategoryFilter({ categories }: CategoryFilterProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [categories, setCategories] = useState<string[]>([])
-  const [loading, setLoading] = useState(true)
   const selectedCategory = searchParams.get("category")
-
-  useEffect(() => {
-    async function loadCategories() {
-      try {
-        const cats = await fetchCategories()
-        setCategories(cats)
-      } catch (error) {
-        console.error("Failed to load categories:", error)
-      } finally {
-        setLoading(false)
-      }
-    }
-    loadCategories()
-  }, [])
 
   const handleCategoryChange = (category: string | null) => {
     const params = new URLSearchParams(searchParams.toString())
@@ -34,14 +19,6 @@ export function CategoryFilter() {
       params.delete("category")
     }
     router.push(`/?${params.toString()}`)
-  }
-
-  if (loading) {
-    return (
-      <div className="mb-6">
-        <LoadingSpinner />
-      </div>
-    )
   }
 
   return (

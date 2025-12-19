@@ -1,9 +1,16 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  cacheComponents: true,
   /* config options here */
   images: {
-    domains: ["cdn.dummyjson.com"],
+    remotePatterns: [{ hostname: "cdn.dummyjson.com" }],
+  },
+  logging: {
+    fetches: {
+      fullUrl: true,
+      hmrRefreshes: true,
+    },
   },
 }
 
