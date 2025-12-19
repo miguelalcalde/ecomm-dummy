@@ -1,24 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-commerce Demo Application
+
+A modern, full-featured e-commerce demo application built with Next.js 16, showcasing best practices for building production-ready web applications.
+
+## What This Project Showcases
+
+### 🚀 Next.js 16 App Router Features
+
+- **Server Components** - Leverages React Server Components for optimal performance
+- **Suspense Boundaries** - Implements loading states with React Suspense
+- **Data Fetching** - Server-side data fetching with Next.js caching strategies
+- **Route Handling** - Dynamic routes, search params, and navigation
+
+### 🛍️ E-commerce Functionality
+
+- **Product Catalog** - Browse products with pagination support
+- **Product Search** - Real-time search with debounced input
+- **Category Filtering** - Filter products by category
+- **Product Details** - Individual product pages with full information
+- **Shopping Cart** - Add, remove, and update item quantities
+- **Checkout Flow** - Complete checkout process with form validation
+- **Order Confirmation** - Success page after order placement
+
+### 💾 State Management
+
+- **Zustand Store** - Lightweight state management for cart functionality
+- **Persistent Storage** - Cart state persists across page refreshes using localStorage
+
+### 🎨 User Experience
+
+- **Loading States** - Spinner components for async operations
+- **Empty States** - Helpful messages when no products are found
+- **Error Handling** - Graceful error handling and user feedback
+- **Responsive Design** - Mobile-first responsive layout with Tailwind CSS
+
+### ⚡ Performance Optimizations
+
+- **Data Caching** - Strategic use of Next.js cache API with `cacheLife` and `cacheTag`
+- **Optimized Revalidation** - Different cache strategies for products, categories, and search results
+- **Server-Side Rendering** - Fast initial page loads with SSR
+
+### 🛠️ Technical Stack
+
+- **Next.js 16.1.0** - React framework with App Router
+- **React 19** - Latest React features
+- **TypeScript** - Full type safety throughout the application
+- **Tailwind CSS** - Utility-first CSS framework
+- **Zustand** - State management library
+- **DummyJSON API** - External API for product data
 
 ## Getting Started
 
-First, run the development server:
+First, install dependencies:
 
 ```bash
+pnpm install
+# or
+npm install
+# or
+yarn install
+```
+
+Then, run the development server:
+
+```bash
+pnpm dev
+# or
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
 # or
 bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+├── app/                    # Next.js App Router pages
+│   ├── cart/              # Shopping cart page
+│   ├── checkout/          # Checkout flow
+│   ├── products/          # Product detail pages
+│   └── page.tsx           # Home page with product listing
+├── components/            # React components
+│   ├── ProductCard.tsx    # Product display card
+│   ├── CartItemCard.tsx   # Cart item component
+│   ├── SearchBar.tsx      # Product search input
+│   └── ...
+├── lib/
+│   ├── api/              # API helper functions
+│   ├── store/            # Zustand store definitions
+│   └── types/            # TypeScript type definitions
+└── public/               # Static assets
+```
 
 ## Learn More
 
@@ -26,8 +100,6 @@ To learn more about Next.js, take a look at the following resources:
 
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
 
