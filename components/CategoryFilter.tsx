@@ -1,25 +1,25 @@
-"use client"
+"use client";
 
-import { useRouter, useSearchParams } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation";
 
 interface CategoryFilterProps {
-  categories: string[]
+  categories: string[];
 }
 
 export function CategoryFilter({ categories }: CategoryFilterProps) {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const selectedCategory = searchParams.get("category")
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const selectedCategory = searchParams.get("category");
 
   const handleCategoryChange = (category: string | null) => {
-    const params = new URLSearchParams(searchParams.toString())
+    const params = new URLSearchParams(searchParams.toString());
     if (category) {
-      params.set("category", category)
+      params.set("category", category);
     } else {
-      params.delete("category")
+      params.delete("category");
     }
-    router.push(`/?${params.toString()}`)
-  }
+    router.push(`/?${params.toString()}`);
+  };
 
   return (
     <div className="mb-6">
@@ -41,7 +41,7 @@ export function CategoryFilter({ categories }: CategoryFilterProps) {
           const displayName =
             typeof category === "string"
               ? category.replace(/-/g, " ")
-              : String(category)
+              : String(category);
           return (
             <button
               key={category}
@@ -54,9 +54,9 @@ export function CategoryFilter({ categories }: CategoryFilterProps) {
             >
               {displayName}
             </button>
-          )
+          );
         })}
       </div>
     </div>
-  )
+  );
 }

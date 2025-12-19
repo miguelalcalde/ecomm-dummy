@@ -28,7 +28,7 @@ export const useCartStore = create<CartStore>()(
             items: items.map((item) =>
               item.id === product.id
                 ? { ...item, quantity: item.quantity + 1 }
-                : item
+                : item,
             ),
           });
         } else {
@@ -49,7 +49,7 @@ export const useCartStore = create<CartStore>()(
         }
         set({
           items: get().items.map((item) =>
-            item.id === productId ? { ...item, quantity } : item
+            item.id === productId ? { ...item, quantity } : item,
           ),
         });
       },
@@ -63,7 +63,7 @@ export const useCartStore = create<CartStore>()(
         return get().items.reduce((total, item) => {
           const discountedPrice = calculateDiscountedPrice(
             item.price,
-            item.discountPercentage
+            item.discountPercentage,
           );
           return total + discountedPrice * item.quantity;
         }, 0);
@@ -71,7 +71,6 @@ export const useCartStore = create<CartStore>()(
     }),
     {
       name: "cart-storage",
-    }
-  )
+    },
+  ),
 );
-

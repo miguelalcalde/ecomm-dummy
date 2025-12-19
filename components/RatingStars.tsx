@@ -51,4 +51,3 @@ export function RatingStars({ rating, className = "" }: RatingStarsProps) {
     </div>
   );
 }
-

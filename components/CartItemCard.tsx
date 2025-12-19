@@ -16,7 +16,10 @@ export function CartItemCard({ item }: CartItemCardProps) {
 
   return (
     <div className="flex gap-4 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900">
-      <Link href={`/products/${item.id}`} className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-lg">
+      <Link
+        href={`/products/${item.id}`}
+        className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-lg"
+      >
         <Image
           src={item.thumbnail}
           alt={item.title}
@@ -66,4 +69,3 @@ export function CartItemCard({ item }: CartItemCardProps) {
     </div>
   );
 }
-

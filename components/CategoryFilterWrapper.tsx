@@ -5,4 +5,3 @@ export async function CategoryFilterWrapper() {
   const categories = await fetchCategories();
   return <CategoryFilter categories={categories} />;
 }
-

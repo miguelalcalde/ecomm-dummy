@@ -14,7 +14,7 @@ export function formatPrice(price: number): string {
 
 export function calculateDiscountedPrice(
   price: number,
-  discountPercentage: number
+  discountPercentage: number,
 ): number {
   return price * (1 - discountPercentage / 100);
 }
@@ -23,4 +23,3 @@ export function truncateText(text: string, maxLength: number): string {
   if (text.length <= maxLength) return text;
   return text.slice(0, maxLength) + "...";
 }
-

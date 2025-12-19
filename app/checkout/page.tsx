@@ -55,7 +55,7 @@ export default function CheckoutPage() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -185,7 +185,9 @@ export default function CheckoutPage() {
                     required
                   />
                   {errors.address && (
-                    <p className="mt-1 text-sm text-red-600">{errors.address}</p>
+                    <p className="mt-1 text-sm text-red-600">
+                      {errors.address}
+                    </p>
                   )}
                 </div>
                 <div>
@@ -256,7 +258,7 @@ export default function CheckoutPage() {
                     {formatPrice(
                       item.price *
                         (1 - item.discountPercentage / 100) *
-                        item.quantity
+                        item.quantity,
                     )}
                   </span>
                 </div>
@@ -284,4 +286,3 @@ export default function CheckoutPage() {
     </div>
   );
 }
-

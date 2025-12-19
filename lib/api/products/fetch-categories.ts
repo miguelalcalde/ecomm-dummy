@@ -1,10 +1,10 @@
-'use cache'
+"use cache";
 
 const BASE_URL = "https://dummyjson.com/products";
 
 export async function fetchCategories(): Promise<string[]> {
   const response = await fetch(`${BASE_URL}/categories`, {
-    next: { revalidate: 86400 } // 24 hours
+    next: { revalidate: 86400 }, // 24 hours
   });
   if (!response.ok) {
     throw new Error("Failed to fetch categories");
@@ -16,4 +16,3 @@ export async function fetchCategories(): Promise<string[]> {
   }
   return [];
 }
-

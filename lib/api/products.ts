@@ -5,12 +5,12 @@ const BASE_URL = "https://dummyjson.com/products";
 
 export async function fetchProducts(
   limit: number = 30,
-  skip: number = 0
+  skip: number = 0,
 ): Promise<ProductsResponse> {
-  'use cache'
+  "use cache";
   cacheLife({ stale: 300, revalidate: 900, expire: 3600 }); // 15 min revalidate
-  cacheTag('products');
-  
+  cacheTag("products");
+
   const response = await fetch(`${BASE_URL}?limit=${limit}&skip=${skip}`);
   if (!response.ok) {
     throw new Error("Failed to fetch products");
@@ -19,10 +19,10 @@ export async function fetchProducts(
 }
 
 export async function fetchProductById(id: number): Promise<Product> {
-  'use cache'
+  "use cache";
   cacheLife({ stale: 300, revalidate: 3600, expire: 7200 }); // 1 hour revalidate
-  cacheTag('products');
-  
+  cacheTag("products");
+
   const response = await fetch(`${BASE_URL}/${id}`);
   if (!response.ok) {
     throw new Error(`Failed to fetch product ${id}`);
@@ -31,7 +31,9 @@ export async function fetchProductById(id: number): Promise<Product> {
 }
 
 export async function searchProducts(query: string): Promise<ProductsResponse> {
-  const response = await fetch(`${BASE_URL}/search?q=${encodeURIComponent(query)}`);
+  const response = await fetch(
+    `${BASE_URL}/search?q=${encodeURIComponent(query)}`,
+  );
   if (!response.ok) {
     throw new Error("Failed to search products");
   }
@@ -39,13 +41,15 @@ export async function searchProducts(query: string): Promise<ProductsResponse> {
 }
 
 export async function fetchProductsByCategory(
-  category: string
+  category: string,
 ): Promise<ProductsResponse> {
-  'use cache'
+  "use cache";
   cacheLife({ stale: 300, revalidate: 1800, expire: 3600 }); // 30 min revalidate
-  cacheTag('products');
-  
-  const response = await fetch(`${BASE_URL}/category/${encodeURIComponent(category)}`);
+  cacheTag("products");
+
+  const response = await fetch(
+    `${BASE_URL}/category/${encodeURIComponent(category)}`,
+  );
   if (!response.ok) {
     throw new Error(`Failed to fetch products for category ${category}`);
   }
@@ -53,10 +57,10 @@ export async function fetchProductsByCategory(
 }
 
 export async function fetchCategories(): Promise<string[]> {
-  'use cache'
+  "use cache";
   cacheLife({ stale: 3600, revalidate: 86400, expire: 172800 }); // 24 hour revalidate
-  cacheTag('categories');
-  
+  cacheTag("categories");
+
   const response = await fetch(`${BASE_URL}/categories`);
   if (!response.ok) {
     throw new Error("Failed to fetch categories");
@@ -68,4 +72,3 @@ export async function fetchCategories(): Promise<string[]> {
   }
   return [];
 }
-

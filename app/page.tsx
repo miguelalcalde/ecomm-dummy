@@ -1,5 +1,9 @@
 import { Suspense } from "react";
-import { fetchProducts, searchProducts, fetchProductsByCategory } from "@/lib/api/products";
+import {
+  fetchProducts,
+  searchProducts,
+  fetchProductsByCategory,
+} from "@/lib/api/products";
 import { ProductGrid } from "@/components/ProductGrid";
 import { CategoryFilterWrapper } from "@/components/CategoryFilterWrapper";
 import { EmptyState } from "@/components/EmptyState";
@@ -9,7 +13,11 @@ interface HomeProps {
   searchParams: Promise<{ q?: string; category?: string }>;
 }
 
-async function ProductsContent({ searchParams }: { searchParams: { q?: string; category?: string } }) {
+async function ProductsContent({
+  searchParams,
+}: {
+  searchParams: { q?: string; category?: string };
+}) {
   let productsData;
 
   try {

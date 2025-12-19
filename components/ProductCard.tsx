@@ -17,7 +17,10 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
-      <Link href={`/products/${product.id}`} className="relative aspect-square w-full overflow-hidden">
+      <Link
+        href={`/products/${product.id}`}
+        className="relative aspect-square w-full overflow-hidden"
+      >
         <Image
           src={product.thumbnail}
           alt={product.title}
@@ -55,4 +58,3 @@ export function ProductCard({ product }: ProductCardProps) {
     </div>
   );
 }
-

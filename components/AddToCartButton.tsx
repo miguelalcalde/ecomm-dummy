@@ -52,10 +52,9 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
         {added
           ? "Added to Cart!"
           : product.stock === 0
-          ? "Out of Stock"
-          : "Add to Cart"}
+            ? "Out of Stock"
+            : "Add to Cart"}
       </button>
     </div>
   );
 }
-

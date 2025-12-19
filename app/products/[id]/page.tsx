@@ -115,7 +115,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
           Description
         </h2>
-        <p className="text-gray-700 dark:text-gray-300">{product.description}</p>
+        <p className="text-gray-700 dark:text-gray-300">
+          {product.description}
+        </p>
       </div>
 
       {product.reviews.length > 0 && (
@@ -160,4 +162,3 @@ export default async function ProductPage({ params }: ProductPageProps) {
     </div>
   );
 }
-
