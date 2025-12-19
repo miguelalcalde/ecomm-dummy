@@ -1,17 +1,17 @@
-"use client";
+"use client"
 
-import { Suspense } from "react";
-import Link from "next/link";
-import { useCartStore } from "@/lib/store/cart-store";
-import { SearchBar } from "./SearchBar";
+import { Suspense } from "react"
+import Link from "next/link"
+import { useCartStore } from "@/lib/store/cart-store"
+import { SearchBar } from "./SearchBar"
 
 export function Header() {
-  const cartCount = useCartStore((state) => state.getCartCount());
+  const cartCount = useCartStore((state) => state.getCartCount())
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:bg-black/95 dark:supports-[backdrop-filter]:bg-black/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background backdrop-blur supports-[backdrop-filter]:bg-background/95">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="text-xl font-bold">
+        <Link href="/" className="text-xl font-bold text-primary">
           Ecomm Store
         </Link>
         <div className="flex flex-1 items-center justify-center px-4">
@@ -21,7 +21,7 @@ export function Header() {
         </div>
         <Link
           href="/cart"
-          className="relative flex items-center gap-2 rounded-lg px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800"
+          className="relative flex items-center gap-2  px-4 py-2 hover:bg-subtle"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -29,7 +29,7 @@ export function Header() {
             viewBox="0 0 24 24"
             strokeWidth={1.5}
             stroke="currentColor"
-            className="h-6 w-6"
+            className="h-6 w-6 text-primary"
           >
             <path
               strokeLinecap="round"
@@ -38,12 +38,12 @@ export function Header() {
             />
           </svg>
           {cartCount > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
+            <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-button-primary text-xs font-bold text-button-primary-text">
               {cartCount}
             </span>
           )}
         </Link>
       </div>
     </header>
-  );
+  )
 }

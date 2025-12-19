@@ -1,52 +1,49 @@
-import Image from "next/image";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { fetchProductById, fetchProducts } from "@/lib/api/products";
-import { AddToCartButton } from "@/components/AddToCartButton";
-import { PriceDisplay } from "@/components/PriceDisplay";
-import { RatingStars } from "@/components/RatingStars";
-import { ProductGrid } from "@/components/ProductGrid";
-import type { Product } from "@/lib/types/product";
+import Image from "next/image"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { fetchProductById, fetchProducts } from "@/lib/api/products"
+import { AddToCartButton } from "@/components/AddToCartButton"
+import { PriceDisplay } from "@/components/PriceDisplay"
+import { RatingStars } from "@/components/RatingStars"
+import { ProductGrid } from "@/components/ProductGrid"
+import type { Product } from "@/lib/types/product"
 
 interface ProductPageProps {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string }>
 }
 
 export async function generateStaticParams() {
-  const products = await fetchProducts(100, 0);
+  const products = await fetchProducts(100, 0)
   return products.products.map((product) => ({
     id: product.id.toString(),
-  }));
+  }))
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
-  const { id } = await params;
-  let product: Product;
-  let relatedProducts: Product[] = [];
+  const { id } = await params
+  let product: Product
+  let relatedProducts: Product[] = []
 
   try {
-    product = await fetchProductById(Number(id));
-    const allProducts = await fetchProducts(20, 0);
+    product = await fetchProductById(Number(id))
+    const allProducts = await fetchProducts(20, 0)
     relatedProducts = allProducts.products
       .filter((p) => p.category === product.category && p.id !== product.id)
-      .slice(0, 4);
+      .slice(0, 4)
   } catch (error) {
-    notFound();
+    notFound()
   }
 
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-6">
-        <Link
-          href="/"
-          className="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-        >
+        <Link href="/" className="text-link hover:text-link-hover">
           ← Back to products
         </Link>
       </div>
 
       <div className="mb-12 grid gap-8 lg:grid-cols-2">
-        <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-gray-200 dark:border-gray-800">
+        <div className="relative aspect-square w-full overflow-hidden  border border-border">
           <Image
             src={product.images[0] || product.thumbnail}
             alt={product.title}
@@ -58,7 +55,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <div className="flex flex-col">
-          <h1 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white">
+          <h1 className="mb-4 text-3xl font-bold text-primary">
             {product.title}
           </h1>
 
@@ -73,7 +70,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             />
           </div>
 
-          <div className="mb-6 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+          <div className="mb-6 space-y-2 text-sm text-secondary">
             <p>
               <span className="font-semibold">Brand:</span> {product.brand}
             </p>
@@ -84,13 +81,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <p>
               <span className="font-semibold">Stock:</span>{" "}
               {product.stock > 0 ? (
-                <span className="text-green-600 dark:text-green-400">
-                  {product.stock} available
-                </span>
+                <span className="text-success">{product.stock} available</span>
               ) : (
-                <span className="text-red-600 dark:text-red-400">
-                  Out of stock
-                </span>
+                <span className="text-error">Out of stock</span>
               )}
             </p>
             <p>
@@ -102,11 +95,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <AddToCartButton product={product} />
           </div>
 
-          <div className="mt-auto rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900">
-            <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">
+          <div className="mt-auto  border border-border bg-surface p-4">
+            <h3 className="mb-2 font-semibold text-primary">
               Shipping Information
             </h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400">
+            <p className="text-sm text-secondary">
               {product.shippingInformation}
             </p>
           </div>
@@ -114,39 +107,30 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </div>
 
       <div className="mb-8">
-        <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
-          Description
-        </h2>
-        <p className="text-gray-700 dark:text-gray-300">
-          {product.description}
-        </p>
+        <h2 className="mb-4 text-2xl font-bold text-primary">Description</h2>
+        <p className="text-secondary">{product.description}</p>
       </div>
 
       {product.reviews.length > 0 && (
         <div className="mb-8">
-          <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
+          <h2 className="mb-4 text-2xl font-bold text-primary">
             Reviews ({product.reviews.length})
           </h2>
           <div className="space-y-4">
             {product.reviews.map((review, index) => (
-              <div
-                key={index}
-                className="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900"
-              >
+              <div key={index} className=" border border-border bg-surface p-4">
                 <div className="mb-2 flex items-center justify-between">
                   <div>
-                    <p className="font-semibold text-gray-900 dark:text-white">
+                    <p className="font-semibold text-primary">
                       {review.reviewerName}
                     </p>
                     <RatingStars rating={review.rating} />
                   </div>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-muted">
                     {new Date(review.date).toLocaleDateString()}
                   </p>
                 </div>
-                <p className="text-gray-700 dark:text-gray-300">
-                  {review.comment}
-                </p>
+                <p className="text-secondary">{review.comment}</p>
               </div>
             ))}
           </div>
@@ -155,12 +139,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
       {relatedProducts.length > 0 && (
         <div>
-          <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
+          <h2 className="mb-4 text-2xl font-bold text-primary">
             Related Products
           </h2>
           <ProductGrid products={relatedProducts} />
         </div>
       )}
     </div>
-  );
+  )
 }

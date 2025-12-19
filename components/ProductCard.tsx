@@ -1,22 +1,22 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import Link from "next/link";
-import { useCartStore } from "@/lib/store/cart-store";
-import type { Product } from "@/lib/types/product";
-import { PriceDisplay } from "./PriceDisplay";
-import { RatingStars } from "./RatingStars";
-import { truncateText } from "@/lib/utils";
+import Image from "next/image"
+import Link from "next/link"
+import { useCartStore } from "@/lib/store/cart-store"
+import type { Product } from "@/lib/types/product"
+import { PriceDisplay } from "./PriceDisplay"
+import { RatingStars } from "./RatingStars"
+import { truncateText } from "@/lib/utils"
 
 interface ProductCardProps {
-  product: Product;
+  product: Product
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const addItem = useCartStore((state) => state.addItem);
+  const addItem = useCartStore((state) => state.addItem)
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg dark:border-gray-800 dark:bg-gray-900">
+    <div className="group flex flex-col overflow-hidden border bg-surface">
       <Link
         href={`/products/${product.id}`}
         className="relative aspect-square w-full overflow-hidden"
@@ -31,11 +31,11 @@ export function ProductCard({ product }: ProductCardProps) {
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <Link href={`/products/${product.id}`}>
-          <h3 className="mb-2 line-clamp-2 text-lg font-semibold text-gray-900 dark:text-white">
+          <h3 className="mb-2 line-clamp-2 text-lg font-semibold text-primary">
             {product.title}
           </h3>
         </Link>
-        <p className="mb-3 flex-1 text-sm text-gray-600 dark:text-gray-400">
+        <p className="mb-3 flex-1 text-sm text-secondary">
           {truncateText(product.description, 100)}
         </p>
         <div className="mb-3">
@@ -50,11 +50,11 @@ export function ProductCard({ product }: ProductCardProps) {
         <button
           onClick={() => addItem(product)}
           disabled={product.stock === 0}
-          className="w-full rounded-lg bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500 dark:disabled:bg-gray-700 dark:disabled:text-gray-400"
+          className="w-full  bg-button-primary px-4 py-2 text-button-primary-text transition-colors hover:bg-button-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted"
         >
           {product.stock === 0 ? "Out of Stock" : "Add to Cart"}
         </button>
       </div>
     </div>
-  );
+  )
 }

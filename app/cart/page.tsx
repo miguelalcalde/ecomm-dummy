@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { useCartStore } from "@/lib/store/cart-store";
-import { CartItemCard } from "@/components/CartItemCard";
-import { EmptyState } from "@/components/EmptyState";
-import { formatPrice } from "@/lib/utils";
+import Link from "next/link"
+import { useCartStore } from "@/lib/store/cart-store"
+import { CartItemCard } from "@/components/CartItemCard"
+import { EmptyState } from "@/components/EmptyState"
+import { formatPrice } from "@/lib/utils"
 
 export default function CartPage() {
-  const items = useCartStore((state) => state.items);
-  const getCartTotal = useCartStore((state) => state.getCartTotal);
-  const getCartCount = useCartStore((state) => state.getCartCount);
+  const items = useCartStore((state) => state.items)
+  const getCartTotal = useCartStore((state) => state.getCartTotal)
+  const getCartCount = useCartStore((state) => state.getCartCount)
 
-  const total = getCartTotal();
-  const itemCount = getCartCount();
+  const total = getCartTotal()
+  const itemCount = getCartCount()
 
   if (items.length === 0) {
     return (
@@ -24,14 +24,12 @@ export default function CartPage() {
           actionHref="/"
         />
       </div>
-    );
+    )
   }
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="mb-8 text-3xl font-bold text-gray-900 dark:text-white">
-        Shopping Cart
-      </h1>
+      <h1 className="mb-8 text-3xl font-bold text-primary">Shopping Cart</h1>
 
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2">
@@ -43,35 +41,35 @@ export default function CartPage() {
         </div>
 
         <div className="lg:col-span-1">
-          <div className="sticky top-24 rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-            <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">
+          <div className="sticky top-24  border border-border bg-surface p-6">
+            <h2 className="mb-4 text-xl font-semibold text-primary">
               Order Summary
             </h2>
             <div className="mb-4 space-y-2">
-              <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+              <div className="flex justify-between text-sm text-secondary">
                 <span>Items ({itemCount})</span>
                 <span>{formatPrice(total)}</span>
               </div>
-              <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+              <div className="flex justify-between text-sm text-secondary">
                 <span>Shipping</span>
-                <span className="text-green-600 dark:text-green-400">Free</span>
+                <span className="text-success">Free</span>
               </div>
             </div>
-            <div className="mb-6 border-t border-gray-200 pt-4 dark:border-gray-800">
-              <div className="flex justify-between text-lg font-bold text-gray-900 dark:text-white">
+            <div className="mb-6 border-t border-border pt-4">
+              <div className="flex justify-between text-lg font-bold text-primary">
                 <span>Total</span>
                 <span>{formatPrice(total)}</span>
               </div>
             </div>
             <Link
               href="/checkout"
-              className="block w-full rounded-lg bg-blue-600 px-6 py-3 text-center text-white transition-colors hover:bg-blue-700"
+              className="block w-full  bg-button-primary px-6 py-3 text-center text-button-primary-text transition-colors hover:bg-button-hover"
             >
               Proceed to Checkout
             </Link>
             <Link
               href="/"
-              className="mt-4 block w-full rounded-lg border border-gray-300 px-6 py-3 text-center text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+              className="mt-4 block w-full  border border-border px-6 py-3 text-center text-primary transition-colors hover:bg-subtle"
             >
               Continue Shopping
             </Link>
@@ -79,5 +77,5 @@ export default function CartPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

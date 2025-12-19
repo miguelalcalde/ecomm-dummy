@@ -1,8 +1,8 @@
-import { CategoryButton } from "./CategoryButton";
+import { CategoryButton } from "./CategoryButton"
 
 interface CategoryFilterProps {
-  categories: string[];
-  selectedCategory: string | null;
+  categories: string[]
+  selectedCategory: string | null
 }
 
 export function CategoryFilter({
@@ -11,9 +11,7 @@ export function CategoryFilter({
 }: CategoryFilterProps) {
   return (
     <div className="mb-6">
-      <h3 className="mb-3 text-sm font-semibold text-gray-900 dark:text-white">
-        Categories
-      </h3>
+      <h3 className="mb-3 text-sm font-semibold text-primary">Categories</h3>
       <div className="flex flex-wrap gap-2">
         <CategoryButton
           category={null}
@@ -24,7 +22,7 @@ export function CategoryFilter({
           const displayName =
             typeof category === "string"
               ? category.replace(/-/g, " ")
-              : String(category);
+              : String(category)
           return (
             <CategoryButton
               key={category}
@@ -32,9 +30,9 @@ export function CategoryFilter({
               label={displayName}
               isSelected={selectedCategory === category}
             />
-          );
+          )
         })}
       </div>
     </div>
-  );
+  )
 }

@@ -1,27 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color Variables - Black and White Minimalistic Palette */
+  --color-primary: #000000;
+  --color-secondary: #171717;
+  --color-muted: #6b7280;
+  --color-subtle: #e5e7eb;
+  --color-background: #ffffff;
+  --color-surface: #fafafa;
+  --color-border: #d1d5db;
+  --color-border-subtle: #e5e7eb;
+  --color-button-primary: #000000;
+  --color-button-primary-text: #ffffff;
+  --color-button-secondary: #ffffff;
+  --color-button-hover: #171717;
+  --color-link: #000000;
+  --color-link-hover: #171717;
+  --color-badge: #e5e7eb;
+  --color-badge-text: #000000;
+  --color-error: #171717;
+  --color-success: #6b7280;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Colors - mapped to Tailwind utilities */
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-muted: var(--color-muted);
+  --color-subtle: var(--color-subtle);
+  --color-button-primary: var(--color-button-primary);
+  --color-button-primary-text: var(--color-button-primary-text);
+  --color-button-secondary: var(--color-button-secondary);
+  --color-button-hover: var(--color-button-hover);
+  --color-link: var(--color-link);
+  --color-link-hover: var(--color-link-hover);
+  --color-badge: var(--color-badge);
+  --color-badge-text: var(--color-badge-text);
+  --color-error: var(--color-error);
+  --color-success: var(--color-success);
+  --color-border: var(--color-border);
+  --color-border-subtle: var(--color-border-subtle);
+
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-primary);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 

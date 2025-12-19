@@ -1,10 +1,10 @@
-import Link from "next/link";
+import Link from "next/link"
 
 interface EmptyStateProps {
-  title: string;
-  description: string;
-  actionLabel?: string;
-  actionHref?: string;
+  title: string
+  description: string
+  actionLabel?: string
+  actionHref?: string
 }
 
 export function EmptyState({
@@ -16,7 +16,7 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-center justify-center py-12 text-center">
       <svg
-        className="mb-4 h-16 w-16 text-gray-400"
+        className="mb-4 h-16 w-16 text-muted"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -28,18 +28,16 @@ export function EmptyState({
           d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
         />
       </svg>
-      <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
-        {title}
-      </h3>
-      <p className="mb-6 text-gray-600 dark:text-gray-400">{description}</p>
+      <h3 className="mb-2 text-lg font-semibold text-primary">{title}</h3>
+      <p className="mb-6 text-secondary">{description}</p>
       {actionHref && (
         <Link
           href={actionHref}
-          className="rounded-lg bg-blue-600 px-6 py-2 text-white transition-colors hover:bg-blue-700"
+          className=" bg-button-primary px-6 py-2 text-button-primary-text transition-colors hover:bg-button-hover"
         >
           {actionLabel}
         </Link>
       )}
     </div>
-  );
+  )
 }
