@@ -53,7 +53,7 @@ async function ProductsContent({
 
   return (
     <>
-      <CategoryFilterWrapper />
+      <CategoryFilterWrapper selectedCategory={searchParams.category ?? null} />
       <ProductGrid products={productsData.products} />
     </>
   );

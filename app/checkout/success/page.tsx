@@ -1,15 +1,16 @@
-"use client";
-
 import Link from "next/link";
 import { formatPrice } from "@/lib/utils";
-import { useEffect, useState } from "react";
 
-export default function CheckoutSuccessPage() {
-  const [orderNumber, setOrderNumber] = useState<string>("");
+interface CheckoutSuccessPageProps {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
 
-  useEffect(() => {
-    setOrderNumber(Math.random().toString(36).substr(2, 9).toUpperCase());
-  }, []);
+export default async function CheckoutSuccessPage({
+  searchParams,
+}: CheckoutSuccessPageProps) {
+  // Access searchParams to make this component dynamic, allowing Math.random()
+  await searchParams;
+
   return (
     <div className="container mx-auto px-4 py-16">
       <div className="mx-auto max-w-2xl text-center">
@@ -43,7 +44,8 @@ export default function CheckoutSuccessPage() {
             details.
           </p>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            Order Number: #{orderNumber || "..."}
+            Order Number: #
+            {Math.random().toString(36).substr(2, 9).toUpperCase()}
           </p>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">

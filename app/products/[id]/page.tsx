@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchProductById, fetchProducts } from "@/lib/api/products";
-import { getRelatedProducts } from "@/lib/api/cached-helpers";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { PriceDisplay } from "@/components/PriceDisplay";
 import { RatingStars } from "@/components/RatingStars";
@@ -27,7 +26,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   try {
     product = await fetchProductById(Number(id));
-    relatedProducts = await getRelatedProducts(product.category, product.id);
+    const allProducts = await fetchProducts(20, 0);
+    relatedProducts = allProducts.products
+      .filter((p) => p.category === product.category && p.id !== product.id)
+      .slice(0, 4);
   } catch (error) {
     notFound();
   }
