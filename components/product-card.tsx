@@ -4,8 +4,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { useCartStore } from "@/lib/store/cart-store"
 import type { Product } from "@/lib/types/product"
-import { PriceDisplay } from "./PriceDisplay"
-import { RatingStars } from "./RatingStars"
+import { PriceDisplay } from "./price-display"
+import { RatingStars } from "./rating-stars"
 import { truncateText } from "@/lib/utils"
 
 interface ProductCardProps {

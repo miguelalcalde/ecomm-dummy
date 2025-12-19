@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { EmptyState } from "@/components/EmptyState";
+import { EmptyState } from "@/components/empty-state";
 
 export default function Error({
   error,

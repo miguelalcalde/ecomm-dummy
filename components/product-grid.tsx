@@ -1,5 +1,5 @@
 import type { Product } from "@/lib/types/product"
-import { ProductCard } from "./ProductCard"
+import { ProductCard } from "./product-card"
 
 interface ProductGridProps {
   products: Product[]

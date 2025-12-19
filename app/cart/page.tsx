@@ -2,8 +2,8 @@
 
 import Link from "next/link"
 import { useCartStore } from "@/lib/store/cart-store"
-import { CartItemCard } from "@/components/CartItemCard"
-import { EmptyState } from "@/components/EmptyState"
+import { CartItemCard } from "@/components/cart-item-card"
+import { EmptyState } from "@/components/empty-state"
 import { formatPrice } from "@/lib/utils"
 
 export default function CartPage() {

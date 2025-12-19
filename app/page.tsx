@@ -4,10 +4,10 @@ import {
   searchProducts,
   fetchProductsByCategory,
 } from "@/lib/api/products"
-import { ProductGrid } from "@/components/ProductGrid"
-import { CategoryFilterWrapper } from "@/components/CategoryFilterWrapper"
-import { EmptyState } from "@/components/EmptyState"
-import { LoadingSpinner } from "@/components/LoadingSpinner"
+import { ProductGrid } from "@/components/product-grid"
+import { CategoryFilterWrapper } from "@/components/category-filter-wrapper"
+import { EmptyState } from "@/components/empty-state"
+import { LoadingSpinner } from "@/components/loading-spinner"
 
 interface HomeProps {
   searchParams: Promise<{ q?: string; category?: string }>

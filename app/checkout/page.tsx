@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useCartStore } from "@/lib/store/cart-store"
-import { CartItemCard } from "@/components/CartItemCard"
+import { CartItemCard } from "@/components/cart-item-card"
 import { formatPrice } from "@/lib/utils"
 
 export default function CheckoutPage() {

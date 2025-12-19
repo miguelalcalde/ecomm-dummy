@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useCartStore } from "@/lib/store/cart-store"
 import type { CartItem } from "@/lib/types/product"
-import { PriceDisplay } from "./PriceDisplay"
+import { PriceDisplay } from "./price-display"
 
 interface CartItemCardProps {
   item: CartItem

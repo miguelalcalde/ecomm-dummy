@@ -1,4 +1,4 @@
-import { CategoryButton } from "./CategoryButton"
+import { CategoryButton } from "./category-button"
 
 interface CategoryFilterProps {
   categories: string[]

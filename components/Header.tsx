@@ -3,7 +3,7 @@
 import { Suspense } from "react"
 import Link from "next/link"
 import { useCartStore } from "@/lib/store/cart-store"
-import { SearchBar } from "./SearchBar"
+import { SearchBar } from "./search-bar"
 import { Icons } from "./icons"
 
 export function Header() {
