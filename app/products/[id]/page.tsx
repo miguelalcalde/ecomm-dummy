@@ -10,6 +10,7 @@ import type { Product } from "@/lib/types/product"
 
 interface ProductPageProps {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ category?: string }>
 }
 
 export async function generateStaticParams() {
@@ -19,10 +20,14 @@ export async function generateStaticParams() {
   }))
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
+export default async function ProductPage({
+  params,
+  searchParams,
+}: ProductPageProps) {
   const { id } = await params
   let product: Product
   let relatedProducts: Product[] = []
+  const { category } = await searchParams
 
   try {
     product = await fetchProductById(Number(id))
@@ -37,7 +42,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-6">
-        <Link href="/" className="text-link hover:text-link-hover">
+        <Link
+          prefetch
+          href={`/${category ? `?category=${category}` : ""}`}
+          className="text-link hover:text-link-hover"
+        >
           ← Back to products
         </Link>
       </div>
@@ -45,11 +54,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <div className="mb-12 grid gap-8 lg:grid-cols-2">
         <div className="relative aspect-square w-full overflow-hidden  border border-border">
           <Image
+            preload
             src={product.images[0] || product.thumbnail}
             alt={product.title}
             fill
             className="object-cover"
-            priority
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
         </div>

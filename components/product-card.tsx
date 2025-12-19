@@ -7,6 +7,7 @@ import type { Product } from "@/lib/types/product"
 import { PriceDisplay } from "./price-display"
 import { RatingStars } from "./rating-stars"
 import { truncateText } from "@/lib/utils"
+import { useSearchParams } from "next/navigation"
 
 interface ProductCardProps {
   product: Product
@@ -14,14 +15,20 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const addItem = useCartStore((state) => state.addItem)
-
+  const searchParams = useSearchParams()
   return (
     <div className="group flex flex-col overflow-hidden">
       <Link
-        href={`/products/${product.id}`}
+        prefetch
+        href={`/products/${product.id}${
+          searchParams.get("category")
+            ? `?category=${searchParams.get("category")}`
+            : ""
+        }`}
         className="relative aspect-square w-full overflow-hidden"
       >
         <Image
+          preload
           src={product.thumbnail}
           alt={product.title}
           fill
@@ -30,7 +37,7 @@ export function ProductCard({ product }: ProductCardProps) {
         />
       </Link>
       <div className="flex flex-1 flex-col p-4">
-        <Link href={`/products/${product.id}`}>
+        <Link prefetch href={`/products/${product.id}`}>
           <h3 className="mb-2 line-clamp-2 text-lg font-semibold text-primary">
             {product.title}
           </h3>
