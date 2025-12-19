@@ -16,7 +16,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const addItem = useCartStore((state) => state.addItem)
 
   return (
-    <div className="group flex flex-col overflow-hidden border bg-surface">
+    <div className="group flex flex-col overflow-hidden">
       <Link
         href={`/products/${product.id}`}
         className="relative aspect-square w-full overflow-hidden"
@@ -50,7 +50,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <button
           onClick={() => addItem(product)}
           disabled={product.stock === 0}
-          className="w-full  bg-button-primary px-4 py-2 text-button-primary-text transition-colors hover:bg-button-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted"
+          className="w-full bg-button-primary px-4 py-2 text-button-primary-text transition-colors hover:bg-button-hover disabled:cursor-not-allowed disabled:bg-subtle disabled:text-muted"
         >
           {product.stock === 0 ? "Out of Stock" : "Add to Cart"}
         </button>

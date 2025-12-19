@@ -8,12 +8,12 @@ export function Footer() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5 mb-8">
           {/* Logo and Contact Section */}
           <div className="lg:col-span-2">
-            <h2 className="text-4xl font-bold text-primary mb-6">Cozy®</h2>
+            <h2 className="text-4xl font-bold text-primary mb-6">Products ®</h2>
             <div className="space-y-2 text-sm text-secondary mb-6">
-              <p>at31 Avenue George V, 75008 Paris.</p>
-              <p>11H00 - 13H30 | 14H30 - 20H | Tuesday to Saturday +33</p>
-              <p>(0)7 66 89 76</p>
-              <p>lorem@gmail.com</p>
+              <p>221B Baker Street, London.</p>
+              <p>Open 24 hours | Crime never sleeps</p>
+              <p>+44 20 7946 0346</p>
+              <p>sherlock@bakerstreet.com</p>
             </div>
             {/* Payment Methods */}
             <div className="flex items-center gap-4 mt-6">
@@ -33,7 +33,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/?category=real-estate"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Real Estate
@@ -41,7 +41,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/?category=furniture"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Furniture
@@ -49,7 +49,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/?category=decor"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Decor
@@ -57,7 +57,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/?category=bedding"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Bedding
@@ -65,7 +65,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/?category=outdoor"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Outdoor
@@ -82,7 +82,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/?brand=ikea"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Ikea
@@ -90,7 +90,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/?brand=ashley-furniture"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Ashley Furniture
@@ -98,7 +98,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/?brand=crate-barrel"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Crate & Barrel
@@ -106,7 +106,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/?brand=pottery-barn"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Pottery Barn
@@ -114,7 +114,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/?brand=havertys"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Havertys
@@ -122,7 +122,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/?brand=bassett-furniture"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Bassett Furniture
@@ -137,7 +137,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/about"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   About
@@ -145,7 +145,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/community"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Our Community
@@ -153,7 +153,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/blog"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Blog
@@ -161,7 +161,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/faqs"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   FAQs
@@ -218,19 +218,19 @@ export function Footer() {
               </h3>
               <div className="flex gap-4">
                 <Link
-                  href="https://instagram.com"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Instagram
                 </Link>
                 <Link
-                  href="https://facebook.com"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Facebook
                 </Link>
                 <Link
-                  href="https://twitter.com"
+                  href="#"
                   className="text-sm text-secondary hover:text-primary"
                 >
                   Twitter
@@ -248,10 +248,10 @@ export function Footer() {
               <span>Local Time - 07:00 AM</span>
             </div>
             <div className="flex gap-4">
-              <Link href="/terms" className="hover:text-primary">
+              <Link href="#" className="hover:text-primary">
                 Terms of Service
               </Link>
-              <Link href="/privacy" className="hover:text-primary">
+              <Link href="#" className="hover:text-primary">
                 Privacy Policy
               </Link>
             </div>

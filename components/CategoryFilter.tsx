@@ -11,7 +11,6 @@ export function CategoryFilter({
 }: CategoryFilterProps) {
   return (
     <div className="mb-6">
-      <h3 className="mb-3 text-sm font-semibold text-primary">Categories</h3>
       <div className="flex flex-wrap gap-2">
         <CategoryButton
           category={null}

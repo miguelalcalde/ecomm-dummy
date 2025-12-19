@@ -4,6 +4,7 @@ import { Suspense } from "react"
 import Link from "next/link"
 import { useCartStore } from "@/lib/store/cart-store"
 import { SearchBar } from "./SearchBar"
+import { Icons } from "./icons"
 
 export function Header() {
   const cartCount = useCartStore((state) => state.getCartCount())
@@ -12,7 +13,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background backdrop-blur supports-[backdrop-filter]:bg-background/95">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="text-xl font-bold text-primary">
-          Ecomm Store
+          <Icons.vercel className="h-6 w-6 text-primary" />
         </Link>
         <div className="flex flex-1 items-center justify-center px-4">
           <Suspense fallback={<div className="w-full max-w-md" />}>
