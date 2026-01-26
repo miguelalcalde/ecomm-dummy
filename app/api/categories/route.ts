@@ -1,4 +1,6 @@
+import { NextRequest } from "next/server"
 import { successResponse, errorResponse } from "@/lib/api/response"
+import { headers } from "next/headers"
 
 const BASE_URL = "https://dummyjson.com/products"
 
@@ -9,6 +11,8 @@ interface CategoryItem {
 }
 
 export async function GET() {
+  const _headers = await headers()
+
   try {
     const response = await fetch(`${BASE_URL}/categories`)
 
