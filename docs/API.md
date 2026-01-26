@@ -2,6 +2,13 @@
 
 REST API for the e-commerce demo application. All endpoints return JSON responses.
 
+## Interactive Documentation
+
+Try the API directly in your browser:
+
+- **Production**: https://ecomm-dummy.vercel.zone/api/docs
+- **Local**: http://localhost:3000/api/docs
+
 ## Base URL
 
 ```
