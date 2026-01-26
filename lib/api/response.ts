@@ -13,13 +13,17 @@ export interface ApiResponse<T> {
 
 export function successResponse<T>(
   data: T,
-  meta?: { total: number; skip: number; limit: number }
+  meta?: { total: number; skip: number; limit: number },
+  headers?: HeadersInit
 ): NextResponse<ApiResponse<T>> {
-  return NextResponse.json({
-    success: true,
-    data,
-    ...(meta && { meta }),
-  })
+  return NextResponse.json(
+    {
+      success: true,
+      data,
+      ...(meta && { meta }),
+    },
+    headers ? { headers } : undefined
+  )
 }
 
 export function errorResponse(

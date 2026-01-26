@@ -1,6 +1,5 @@
-import { NextRequest } from "next/server"
 import { successResponse, errorResponse } from "@/lib/api/response"
-import { headers } from "next/headers"
+import { getCacheHeaders, CACHE_PRESETS } from "@/lib/api/cache-config"
 
 const BASE_URL = "https://dummyjson.com/products"
 
@@ -11,8 +10,6 @@ interface CategoryItem {
 }
 
 export async function GET() {
-  const _headers = await headers()
-
   try {
     const response = await fetch(`${BASE_URL}/categories`)
 
@@ -28,7 +25,11 @@ export async function GET() {
       name: item.name,
     }))
 
-    return successResponse(categories)
+    return successResponse(
+      categories,
+      undefined,
+      getCacheHeaders(CACHE_PRESETS.categories)
+    )
   } catch (error) {
     console.error("Error fetching categories:", error)
     return errorResponse("Failed to fetch categories")

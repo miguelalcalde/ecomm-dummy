@@ -6,6 +6,7 @@ import {
   notFoundResponse,
   badRequestResponse,
 } from "@/lib/api/response"
+import { getCacheHeaders, CACHE_PRESETS } from "@/lib/api/cache-config"
 
 const BASE_URL = "https://dummyjson.com/products"
 
@@ -34,7 +35,11 @@ export async function GET(
 
     const product: Product = await response.json()
 
-    return successResponse(product)
+    return successResponse(
+      product,
+      undefined,
+      getCacheHeaders(CACHE_PRESETS.singleProduct(productId))
+    )
   } catch (error) {
     console.error(`Error fetching product ${productId}:`, error)
     return errorResponse("Failed to fetch product")

@@ -5,6 +5,7 @@ import {
   errorResponse,
   badRequestResponse,
 } from "@/lib/api/response"
+import { getCacheHeaders, CACHE_PRESETS } from "@/lib/api/cache-config"
 
 const BASE_URL = "https://dummyjson.com/products"
 
@@ -44,11 +45,15 @@ export async function GET(request: NextRequest) {
 
     const data: ProductsResponse = await response.json()
 
-    return successResponse(data.products, {
-      total: data.total,
-      skip: data.skip,
-      limit: data.limit,
-    })
+    return successResponse(
+      data.products,
+      {
+        total: data.total,
+        skip: data.skip,
+        limit: data.limit,
+      },
+      getCacheHeaders(CACHE_PRESETS.search)
+    )
   } catch (error) {
     console.error("Error searching products:", error)
     return errorResponse("Failed to search products")

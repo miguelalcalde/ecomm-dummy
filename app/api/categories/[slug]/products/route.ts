@@ -6,6 +6,7 @@ import {
   notFoundResponse,
   badRequestResponse,
 } from "@/lib/api/response"
+import { getCacheHeaders, CACHE_PRESETS } from "@/lib/api/cache-config"
 
 const BASE_URL = "https://dummyjson.com/products"
 
@@ -51,11 +52,15 @@ export async function GET(
 
     const data: ProductsResponse = await response.json()
 
-    return successResponse(data.products, {
-      total: data.total,
-      skip: data.skip,
-      limit: data.limit,
-    })
+    return successResponse(
+      data.products,
+      {
+        total: data.total,
+        skip: data.skip,
+        limit: data.limit,
+      },
+      getCacheHeaders(CACHE_PRESETS.categoryProducts(slug))
+    )
   } catch (error) {
     console.error(`Error fetching products for category ${slug}:`, error)
     return errorResponse("Failed to fetch products for category")
