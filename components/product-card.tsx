@@ -28,7 +28,6 @@ export function ProductCard({ product }: ProductCardProps) {
         className="relative aspect-square w-full overflow-hidden"
       >
         <Image
-          preload
           src={product.thumbnail}
           alt={product.title}
           fill

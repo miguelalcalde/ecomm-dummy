@@ -54,7 +54,7 @@ export default async function ProductPage({
       <div className="mb-12 grid gap-8 lg:grid-cols-2">
         <div className="relative aspect-square w-full overflow-hidden  border border-border">
           <Image
-            preload
+            priority
             src={product.images[0] || product.thumbnail}
             alt={product.title}
             fill
