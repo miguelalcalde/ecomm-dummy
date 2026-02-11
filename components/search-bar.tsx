@@ -3,22 +3,26 @@
 import { useState, useEffect, useRef } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 
+let searchBarRenderCount = 0
+
 export function SearchBar() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [query, setQuery] = useState(searchParams.get("q") || "")
   const hasInteracted = useRef(false)
 
+  searchBarRenderCount++
+  console.log(`[v0] SearchBar render #${searchBarRenderCount} | query: "${query}" | hasInteracted: ${hasInteracted.current} | searchParams: "${searchParams.toString()}"`)
+
   useEffect(() => {
+    console.log(`[v0] SearchBar useEffect fired | query: "${query}" | hasInteracted: ${hasInteracted.current}`)
     // Only navigate when the user has actually typed in the input
     if (!hasInteracted.current) return
 
     const timer = setTimeout(() => {
-      if (query) {
-        router.push(`/?q=${encodeURIComponent(query)}`)
-      } else {
-        router.push("/")
-      }
+      const targetUrl = query ? `/?q=${encodeURIComponent(query)}` : "/"
+      console.log(`[v0] SearchBar router.push("${targetUrl}")`)
+      router.push(targetUrl)
     }, 300)
 
     return () => clearTimeout(timer)

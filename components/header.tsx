@@ -6,8 +6,12 @@ import { useCartStore } from "@/lib/store/cart-store"
 import { SearchBar } from "./search-bar"
 import { Icons } from "./icons"
 
+let headerRenderCount = 0
+
 export function Header() {
   const cartCount = useCartStore((state) => state.getCartCount())
+  headerRenderCount++
+  console.log(`[v0] Header render #${headerRenderCount} | cartCount: ${cartCount}`)
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background backdrop-blur supports-[backdrop-filter]:bg-background/95">

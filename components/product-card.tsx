@@ -13,9 +13,13 @@ interface ProductCardProps {
   product: Product
 }
 
+let cardRenderCount = 0
+
 export function ProductCard({ product }: ProductCardProps) {
   const addItem = useCartStore((state) => state.addItem)
   const searchParams = useSearchParams()
+  cardRenderCount++
+  console.log(`[v0] ProductCard render #${cardRenderCount} for "${product.title}" | searchParams: "${searchParams.toString()}"`)
   return (
     <div className="group flex flex-col overflow-hidden">
       <Link
