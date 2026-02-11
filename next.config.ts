@@ -4,7 +4,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   /* config options here */
   images: {
-    remotePatterns: [{ hostname: "cdn.dummyjson.com" }],
+    remotePatterns: [
+      { hostname: "cdn.dummyjson.com" },
+      { hostname: "dummyjson.com" },
+    ],
+    unoptimized: true,
   },
   logging: {
     fetches: {

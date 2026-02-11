@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
+import { ProductImage } from "./product-image"
 import { useCartStore } from "@/lib/store/cart-store"
 import type { CartItem } from "@/lib/types/product"
 import { PriceDisplay } from "./price-display"
@@ -20,7 +20,7 @@ export function CartItemCard({ item }: CartItemCardProps) {
         href={`/products/${item.id}`}
         className="relative h-24 w-24 flex-shrink-0 overflow-hidden "
       >
-        <Image
+        <ProductImage
           src={item.thumbnail}
           alt={item.title}
           fill

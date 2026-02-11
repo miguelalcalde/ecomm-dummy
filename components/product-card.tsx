@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
+import { ProductImage } from "./product-image"
 import { useCartStore } from "@/lib/store/cart-store"
 import type { Product } from "@/lib/types/product"
 import { PriceDisplay } from "./price-display"
@@ -27,7 +27,7 @@ export function ProductCard({ product }: ProductCardProps) {
         }`}
         className="relative aspect-square w-full overflow-hidden"
       >
-        <Image
+        <ProductImage
           src={product.thumbnail}
           alt={product.title}
           fill

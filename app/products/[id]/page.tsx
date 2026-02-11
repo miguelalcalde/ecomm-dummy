@@ -1,5 +1,5 @@
-import Image from "next/image"
 import Link from "next/link"
+import { ProductImage } from "@/components/product-image"
 import { notFound } from "next/navigation"
 import { fetchProductById, fetchProducts } from "@/lib/api/products"
 import { AddToCartButton } from "@/components/add-to-cart-button"
@@ -53,7 +53,7 @@ export default async function ProductPage({
 
       <div className="mb-12 grid gap-8 lg:grid-cols-2">
         <div className="relative aspect-square w-full overflow-hidden  border border-border">
-          <Image
+          <ProductImage
             priority
             src={product.images[0] || product.thumbnail}
             alt={product.title}
